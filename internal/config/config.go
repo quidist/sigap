@@ -12,6 +12,8 @@ import (
 type Config struct {
 	DatabaseURL   string
 	LLMProvider   string
+	LLMModel      string
+	LLMBaseURL    string
 	LLMAPIKey     string
 	FonnteToken   string
 	TelegramToken string
@@ -31,6 +33,8 @@ func LoadFromEnv() (Config, error) {
 	cfg := Config{
 		DatabaseURL:   strings.TrimSpace(os.Getenv("DATABASE_URL")),
 		LLMProvider:   strings.TrimSpace(os.Getenv("LLM_PROVIDER")),
+		LLMModel:      strings.TrimSpace(os.Getenv("LLM_MODEL")),
+		LLMBaseURL:    strings.TrimSpace(os.Getenv("LLM_BASE_URL")),
 		LLMAPIKey:     strings.TrimSpace(os.Getenv("LLM_API_KEY")),
 		FonnteToken:   strings.TrimSpace(os.Getenv("FONNTE_TOKEN")),
 		TelegramToken: strings.TrimSpace(os.Getenv("TELEGRAM_TOKEN")),
@@ -45,6 +49,12 @@ func LoadFromEnv() (Config, error) {
 	}
 	if cfg.DatabaseURL == "" {
 		return Config{}, errors.New("DATABASE_URL is required")
+	}
+	if cfg.LLMBaseURL == "" {
+		return Config{}, errors.New("LLM_BASE_URL is required")
+	}
+	if cfg.LLMModel == "" {
+		return Config{}, errors.New("LLM_MODEL is required")
 	}
 	return cfg, nil
 }
